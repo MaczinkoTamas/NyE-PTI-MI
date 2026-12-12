@@ -1,0 +1,103 @@
+2. Linalg Zh tartalmazza:
+Mátrixműveletek 
+-összeadás 
+-kivonás
+-skalárral való szorzás
+-Determináns
+-Összetett műveletek
+
+
+Konformábilitás:
+Kizárólag ha: 
+Első mátrix oszlopok száma= Második mátrix sorok száma
+Ha nem: Leírni: Nem konformábilis (feltétel helyes (első oszlopszáma = második sorszáma), de a zárójeles megjegyzés hibás! Szorzáshoz nem kell, hogy azonos típusúak legyenek (pl. egy 2x3-as és egy 3x4-es mátrix összeszorozható, pedig nem azonos típusúak). Azonos típusúnak csak összeadáskor és kivonáskor kell lenniük.)
+
+Leképezés:
+Megadva: A mátrix és X oszlopmátrix
+Pl R3-> R2:
+Első sor x (1, 0)
+Második sor x (0, 1)
+Majd
+X oszlop mátrix elemei +  a beszorzott sorok elemeivel: 
+Fi1(X)= (első sor 1.elem)*x + (első sor 2.elem}*y + (első sor 3.elem)*z
+Fi2(Y)= (második sor 1.elem)*x + (második sor 2.elem)*y + (második sor 3.elem)*z
+Eredmény: 2 koordináta (2 Dimenzió)
+
+-Rang: 
+Legnagyobb nem 0 determináns mérete. 
+Technika: Gauss-elimináció
+
+-Inverz: 1/DetA kizárólag, ha DetA !=0
+Főátlós elem csere(a és d)(ez kizárólag 2x2-es mátrixokra igaz), majd előjelek (-b és -c), és behelyettesítés. Különben Gauss-elimináció.
+Ellenőrzés: 
+Falk-módszer= Inverzmátrix elemeinek beszorzása a mátrix elemeivel & összeadni  "befelé" haladva = főátló: 1, minden más 0
+(A Falk-módszer maga a mátrixszorzás elrendezési technikája (amikor a második mátrixot az első fölé és mellé írod, hogy lásd, melyik sor melyik oszloppal szorzódik)
+
+-Altér: 
+Paraméterek száma (bevezetésre): Koordináták száma-Egyenletek száma. t behelyettesítése az egyenletekbe "felfelé" haladva= X1(x), X2(y) és X3 (Z) kifejezése
+(Nem az eredeti egyenletek száma számít, hanem a Gauss-elimináció után megmaradó nem-nulla sorok száma (azaz a mátrix rangja.)
+(Paraméterek száma (dimenzió) = Ismeretlenek száma - rang(A))
+
+Gauss- elimináció Nagy Dóra tanításai szerint: 
+
+Sorcsere, ha: 
+Első sor első eleme >1 és 
+Második v. Harmadik sor első eleme==1
+(Nem kötelező csak akkor cserélni, ha 1-es van alatta, de nagyon praktikus (mert elkerülöd a törteket). Akkor viszont kötelező sort cserélni, ha a főátlóbeli elem (a vezérelem) 0)
+
+Főfolyamat= Főátló alatt minden elem 0. 
+rész:
+Egyenletrendszerből mátrixba 
+Az első sor valahányszorosának ellentettjét(negatív többszörösét) hozzáadni a második és harmadik sorhoz, illetve
+A második sor valahányszorosának ellentettjét hozzáadni a harmadik sorhoz.
+(Az ellentettjét (negatív többszörösét) adjuk hozzá a többi sorhoz, hogy kinullázzuk az alatta lévő elemeket (pl. ha alatta 3 van, akkor az első sor (-3)-szorosát adjuk hozzá).)
+
+rész:
+Mátrixból vissza egyenletrendszerbe, majd behelyettesítés: X1(x), X2(y) és X3 (Z) kifejezése
+
+
+Cramer szabály (csak négyzetes mátrixok)
+Megadva: Egyenletrendszer
+Felbontás: A Mátrix és oszlopmátrix (X)
+Mátrix -> Det A
+
+Eredmények oszlopvektora behelyettesítve a mátrix minden oszlopára (b1-b3)
+Képlet: 
+X= |Ab1|/DetA
+Y= |Ab2|/DetA
+Z= |Ab3|/DetA
+(det(A)!=0)
+
+Sajátérték, sajátvektor: 
+Megadva: A mátrix 
+A mátrix-> karakterisztikus mátrix:
+Felírás: 
+Főátló elemei-lambda determinánsa = 0
+Menete: 
+1. Determináns
+2. Nevezetes azonosság (zárójelfelbontás)
+3. Másodfokú egyenlet
+4. behelyettesítés 
+5. felírás egyenletrendszerbe 
+6. Altér számítás (x, y, z) 
+
+Vizsga: 
+3x3-as mátrix sajátértéke, sajátvektora (főátlók eleme- lambda):
+Módszer (egyszerű zárójelfelbontás, disztributivitás)
+Harmadfokú egyenlet: nem ismert
+Megoldás: Kiemelés 
+(x-lambda)x(x-lamdba)^2x(x-lamdba)
+Megoldása ismert módon (lsd. feljebb)
+(A lényeg az, hogy 3x3-as esetben egy harmadfokú egyenletet kapsz, amit úgy oldasz meg, hogy szorzattá alakítod (pl. lambda kiemelésével vagy csoportosítással), és így visszavezeted egy elsőfokú és egy másodfokú egyenletre.)
+
++Kofaktorok 
+Előjeles aldetermináns képlete
+(A kofaktor (előjeles aldetermináns) képlete: Cˇij = (-1)^i+j det(Aˇij), ahol Aˇij az i-edik sor és j-edik oszlop elhagyásával kapott részmátrix. Ebből számolható az inverzmátrix, ahol az adjungált mátrix a kofaktorok transzponáltja.)
+
+-Képtér/Magtér
+dim ker fi + dim im fi = n
+Hom. lin     Mátrix rangja
+egyenletrendszer
+megoldása
+(Ax=0)
+
